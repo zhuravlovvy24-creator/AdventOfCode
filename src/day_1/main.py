@@ -7,9 +7,9 @@ def process_input(file_path,start_position):
     password = 0
     instructions = []
 
-    #read the Puzzle_input.csv
+    #read the Puzzle_input_day1.csv
     try :
-        with open("Puzzle_input.csv", mode='r') as file:
+        with open("Puzzle_input_day1.csv", mode='r') as file:
             content = file.read()
             raw_list = content.replace('\n',',').split(',')
             instructions = [move.strip() for move in raw_list if move.strip()]
@@ -30,11 +30,11 @@ def process_input(file_path,start_position):
         return start, password
 
     except FileNotFoundError:
-        print("Puzzle_input.csv not found")
+        print("Puzzle_input_day1.csv not found")
         return None
 
 def main():
-    csv_file = 'Puzzle_input.csv'
+    csv_file = 'Puzzle_input_day1.csv'
     initial_start = 50
     process_input(csv_file,initial_start)
 
